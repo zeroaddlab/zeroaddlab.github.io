@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="ZeroAddLab のアプリ一覧。ブラウザで動く小さなアプリをつくっています。">
-<meta name="theme-color" content="#fbf7ec">
-<title>ZeroAddLab アプリ一覧</title>
+<meta name="description" content="ZeroAddLab ― なにも足さない、ちいさなブラウザアプリ。">
+<meta name="theme-color" content="#f8f4ec">
+<title>ZeroAddLab ― なにも足さない、ちいさなアプリ</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!--
@@ -17,143 +17,188 @@
 -->
 <style>
   :root{
-    --bg:#fbf7ec; --card:#fffdf7; --ink:#3f5662; --sub:#6e7c84; --line:#eadcc6;
-    --kids:#8cc66b; --kids-soft:#eaf6dc; --adult:#9fb8c6; --adult-soft:#e6eef2;
-    --accent:#f2b84b; --btn-ink:#3d3328; --tag:#f3ebd6;
+    --bg:#f8f4ec; --paper:#fffdf8; --ink:#33454d; --sub:#76838a; --faint:#a8b0b3;
+    --line:#e8dfcf; --sage:#7c9c6b; --sage-soft:#e9efe2; --sand:#ecdfc9; --sand-soft:#f4ecdd;
+    --shadow:0 1px 2px rgba(51,69,77,.04),0 8px 24px rgba(51,69,77,.06);
+    --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","BIZ UDPMincho","Noto Serif JP",serif;
+    --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","BIZ UDPGothic","Noto Sans JP",system-ui,sans-serif;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#23201b; --card:#2e2a24; --ink:#f1e9da; --sub:#c2b6a4; --line:#4a4339;
-      --kids:#9fd17f; --kids-soft:#33402b; --adult:#a3c2e3; --adult-soft:#2c3744;
-      --accent:#f2c066; --btn-ink:#2a241c; --tag:#3a352d;
+      --bg:#1f2326; --paper:#272c2f; --ink:#ece6da; --sub:#a9b1b3; --faint:#7d8588;
+      --line:#3a4044; --sage:#9dbb8a; --sage-soft:#2f3a2c; --sand:#4a4236; --sand-soft:#2f2c27;
+      --shadow:none;
     }
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","BIZ UDPGothic","Meiryo",system-ui,sans-serif;
-    line-height:1.7;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-  .wrap{max-width:1040px;margin:0 auto;padding:24px 16px 40px}
-  header.site{text-align:center;padding:24px 8px 8px}
-  .logo{font-size:clamp(28px,6vw,40px);font-weight:800;letter-spacing:.02em;margin:0}
-  .logo img{width:min(200px,52vw);height:auto;display:block;margin:0 auto;border-radius:50%}
-  .lead{margin:6px 0 0;color:var(--sub)}
-  nav.jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 8px}
-  nav.jump a{color:var(--ink);text-decoration:none;background:var(--card);border:2px solid var(--line);
-    border-radius:999px;padding:6px 14px;font-size:14px}
-  nav.jump a:focus-visible,.open:focus-visible,details summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-  section{margin-top:32px}
-  h2{font-size:22px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
-  h2 .dot{width:14px;height:14px;border-radius:50%;display:inline-block}
-  .sec-note{margin:0 0 14px;color:var(--sub);font-size:14px}
-  .grid{display:grid;grid-template-columns:1fr;gap:14px}
-  @media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media (min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
-  .card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;
-    display:flex;flex-direction:column;gap:10px;min-width:0}
-  .card.kids{border-top:6px solid var(--kids)}
-  .card.adult{border-top:6px solid var(--adult)}
-  .head{display:flex;gap:12px;align-items:center;min-width:0}
-  .icon{width:64px;height:64px;flex:0 0 64px;border-radius:16px;background:var(--tag);
-    display:flex;align-items:center;justify-content:center;font-size:34px;overflow:hidden}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:15px;line-height:1.9;letter-spacing:.04em;-webkit-font-smoothing:antialiased}
+  #zal-portal{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  .inner{max-width:960px;margin:0 auto;padding:0 22px}
+  a{color:inherit}
+  a:focus-visible,summary:focus-visible{outline:2px solid var(--sage);outline-offset:3px;border-radius:6px}
+
+  /* top bar */
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:.06em}
+  .brand img{width:36px;height:36px;border-radius:50%;display:block}
+  .bar nav{display:flex;gap:18px;font-size:13px}
+  .bar nav a{text-decoration:none;color:var(--sub)}
+  .bar nav a:hover{color:var(--ink)}
+  @media (max-width:520px){.bar nav{display:none}}
+
+  /* hero */
+  .hero{text-align:center;padding:56px 0 64px}
+  .hero img{width:132px;height:132px;border-radius:50%;display:block;margin:0 auto 28px;box-shadow:var(--shadow)}
+  .eyebrow{font-size:11px;letter-spacing:.32em;color:var(--sage);margin:0 0 14px;text-transform:uppercase}
+  .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(26px,6.4vw,40px);line-height:1.6;margin:0;letter-spacing:.12em}
+  .hero p.lead{margin:20px auto 0;max-width:30em;color:var(--sub)}
+
+  /* section heading */
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  .sh{display:flex;align-items:baseline;gap:14px;margin:0 0 28px;flex-wrap:wrap}
+  .sh h2{font-family:var(--serif);font-weight:500;font-size:22px;margin:0;letter-spacing:.14em}
+  .sh .en{font-size:11px;letter-spacing:.28em;color:var(--faint);text-transform:uppercase}
+
+  /* concept */
+  .concept{display:grid;gap:36px}
+  @media (min-width:800px){.concept{grid-template-columns:1fr 1fr;gap:56px;align-items:start}}
+  .concept .text p{margin:0 0 1.2em}
+  .concept .text p:first-child{font-family:var(--serif);font-size:18px;line-height:2;letter-spacing:.1em}
+  .principles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .principles li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 16px}
+  .principles b{display:block;font-family:var(--serif);font-weight:500;font-size:17px;letter-spacing:.12em}
+  .principles small{display:block;color:var(--sub);font-size:12.5px;line-height:1.7;margin-top:4px;letter-spacing:.02em}
+  .principles .zero{font-size:10px;letter-spacing:.24em;color:var(--sage);display:block;margin-bottom:4px}
+
+  /* apps */
+  .group{margin-bottom:44px}
+  .group:last-child{margin-bottom:0}
+  .group h3{font-size:13px;font-weight:600;letter-spacing:.2em;color:var(--sub);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+  .group h3::after{content:"";flex:1;height:1px;background:var(--line)}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media (min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+  .app{display:flex;gap:16px;align-items:center;text-decoration:none;background:var(--paper);
+    border:1px solid var(--line);border-radius:20px;padding:16px;min-width:0;
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .app:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--sand)}
+  @media (prefers-reduced-motion: reduce){.app{transition:none}.app:hover{transform:none}}
+  .icon{width:68px;height:68px;flex:0 0 68px;border-radius:18px;background:var(--sand-soft);overflow:hidden;
+    display:flex;align-items:center;justify-content:center;font-size:30px}
   .icon img{width:100%;height:100%;object-fit:cover;display:block}
-  .name{font-size:19px;font-weight:800;margin:0;line-height:1.35;overflow-wrap:anywhere}
-  .status{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-top:4px}
-  .status.live{background:var(--kids-soft);color:var(--ink)}
-  .status.beta{background:#fde7c4;color:#6b4a12}
-  @media (prefers-color-scheme: dark){.status.beta{background:#4d3b1c;color:#f6dcae}}
-  .desc{margin:0;overflow-wrap:anywhere}
-  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-  .meta li{background:var(--tag);border-radius:8px;padding:2px 8px;font-size:13px;color:var(--sub)}
-  .open{margin-top:auto;display:block;text-align:center;text-decoration:none;font-weight:800;font-size:17px;
-    color:var(--btn-ink);background:var(--accent);border-radius:14px;padding:12px;min-height:48px}
-  .open:active{transform:translateY(1px)}
-  .kids .open{background:var(--kids)}
-  .adult .open{background:var(--adult)}
-  .info{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
-  .info ul{margin:6px 0 0;padding-left:1.2em}
-  .info li{margin:4px 0}
-  details{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin-top:10px}
-  details summary{cursor:pointer;font-weight:700}
-  details ol{margin:8px 0 0;padding-left:1.4em}
-  .empty{color:var(--sub);font-size:14px}
-  footer{margin-top:40px;text-align:center;color:var(--sub);font-size:13px}
-  footer a{color:inherit}
-  noscript p{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px}
+  .body{min-width:0;flex:1}
+  .name{font-size:16px;font-weight:600;margin:0;line-height:1.5;letter-spacing:.06em;overflow-wrap:anywhere}
+  .badge{display:inline-block;vertical-align:2px;margin-left:6px;font-size:10px;font-weight:500;letter-spacing:.12em;
+    border:1px solid var(--sand);color:var(--sub);border-radius:999px;padding:0 8px;line-height:1.8}
+  .desc{margin:2px 0 6px;font-size:13px;line-height:1.75;color:var(--sub);letter-spacing:.02em;overflow-wrap:anywhere}
+  .tags{font-size:11px;color:var(--faint);letter-spacing:.08em}
+  .go{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:flex;
+    align-items:center;justify-content:center;color:var(--sage);font-size:15px}
+  .app:hover .go{background:var(--sage);color:var(--paper);border-color:var(--sage)}
+
+  /* guide */
+  .cols{display:grid;gap:28px}
+  @media (min-width:800px){.cols{grid-template-columns:1fr 1fr;gap:48px}}
+  .cols h3{font-family:var(--serif);font-weight:500;font-size:17px;letter-spacing:.12em;margin:0 0 10px}
+  .cols ul{margin:0;padding:0;list-style:none}
+  .cols ul li{position:relative;padding-left:16px;margin:0 0 8px;color:var(--sub);font-size:14px}
+  .cols ul li::before{content:"";position:absolute;left:0;top:.8em;width:6px;height:6px;border-radius:50%;background:var(--sage)}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{cursor:pointer;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--sage);font-size:18px}
+  details[open] summary::after{content:"−"}
+  details ol{margin:8px 0 4px;padding-left:1.4em;color:var(--sub);font-size:14px}
+
+  footer{border-top:1px solid var(--line);padding:36px 0 44px;text-align:center;color:var(--faint);font-size:12px}
+  footer .note{max-width:36em;margin:0 auto 16px;line-height:1.8}
+  noscript p{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}
 </style>
 </head>
 <body>
-<div class="wrap" id="zal-portal">
-  <header class="site">
-    <h1 class="logo"><img src="logo.png" width="512" height="512" alt="ZeroAddLab"></h1>
-    <p class="lead">ブラウザで動く、小さなアプリをつくっています。</p>
-    <nav class="jump" aria-label="ページ内リンク">
-      <a href="#kids">こども向け</a>
-      <a href="#adult">おとな向け</a>
-      <a href="#data">データの保存</a>
-      <a href="#home">ホーム画面に追加</a>
-    </nav>
-  </header>
+<div id="zal-portal">
+  <div class="inner">
+    <header class="bar">
+      <a class="brand" href="#top"><img src="logo.png" width="36" height="36" alt="">ZeroAddLab</a>
+      <nav aria-label="ページ内リンク">
+        <a href="#about">About</a>
+        <a href="#apps">Apps</a>
+        <a href="#guide">Guide</a>
+      </nav>
+    </header>
 
-  <noscript><p>アプリ一覧の表示には JavaScript が必要です。</p></noscript>
-
-  <section id="kids" aria-labelledby="kids-h">
-    <h2 id="kids-h"><span class="dot" style="background:var(--kids)"></span>こども向け</h2>
-    <p class="sec-note">まなびと、みんなで遊べるゲーム</p>
-    <div class="grid" data-group="kids"></div>
-  </section>
-
-  <section id="adult" aria-labelledby="adult-h">
-    <h2 id="adult-h"><span class="dot" style="background:var(--adult)"></span>おとな向け</h2>
-    <p class="sec-note">くらしや人生をふりかえるツール</p>
-    <div class="grid" data-group="adult"></div>
-  </section>
-
-  <section id="data" aria-labelledby="data-h">
-    <h2 id="data-h">データの保存について</h2>
-    <div class="info">
-      <ul>
-        <li>入力した内容や記録は、<strong>お使いの端末のブラウザの中だけ</strong>に保存されます。運営者のサーバーには送信されません。</li>
-        <li>ブラウザのデータを消去したり、別の端末・ブラウザで開いたりすると、データは引き継がれません。</li>
-        <li>バックアップ機能（書き出し・読み込み）があるアプリでは、ときどき保存しておくことをおすすめします。</li>
-      </ul>
+    <div class="hero" id="top">
+      <img src="logo.png" width="512" height="512" alt="ZeroAddLab Handmade Apps">
+      <p class="eyebrow">Handmade Apps</p>
+      <h1>なにも足さない、<br>ちいさなアプリ。</h1>
+      <p class="lead">子どもと大人が、安心して手に取れる道具を。<br>ZeroAddLab は、ブラウザで動くアプリをひとつずつ手づくりしています。</p>
     </div>
-  </section>
 
-  <section id="home" aria-labelledby="home-h">
-    <h2 id="home-h">ホーム画面に追加する</h2>
-    <p class="sec-note">追加すると、アプリのようにすぐ開けます。対応しているアプリは、一度開いたあとオフラインでも使えます。</p>
-    <details>
-      <summary>iPhone / iPad（Safari）</summary>
-      <ol>
-        <li>Safari でアプリを開きます。</li>
-        <li>共有ボタン（□に↑のマーク）をタップします。</li>
-        <li>「ホーム画面に追加」を選び、「追加」をタップします。</li>
-      </ol>
-    </details>
-    <details>
-      <summary>Android（Chrome）</summary>
-      <ol>
-        <li>Chrome でアプリを開きます。</li>
-        <li>右上の「︙」メニューをタップします。</li>
-        <li>「ホーム画面に追加」または「アプリをインストール」を選びます。</li>
-      </ol>
-    </details>
-  </section>
+    <section id="about" aria-labelledby="about-h">
+      <div class="sh"><h2 id="about-h">わたしたちのこと</h2><span class="en">About</span></div>
+      <div class="concept">
+        <div class="text">
+          <p>Zero Add ―― 無添加。</p>
+          <p>広告、会員登録、データの送信。アプリを楽しむことと関係のないものは、はじめから入れないことにしました。</p>
+          <p>ひらいたらすぐ使えて、閉じたらそれでおしまい。子どもがひとりで触れても心配がなく、そばにいる大人も気持ちよく見守れる。そんな、台所の道具のように素朴なアプリを目指しています。</p>
+        </div>
+        <ul class="principles">
+          <li><span class="zero">ZERO</span><b>広告なし</b><small>遊びや学びの途中に、広告は出てきません。</small></li>
+          <li><span class="zero">ZERO</span><b>登録なし</b><small>アカウントもメールアドレスも不要です。</small></li>
+          <li><span class="zero">ZERO</span><b>送信なし</b><small>記録は端末の中だけに保存されます。</small></li>
+          <li><span class="zero">HANDMADE</span><b>手づくり</b><small>家族で使いながら、少しずつ育てています。</small></li>
+        </ul>
+      </div>
+    </section>
 
-  <section id="notes" aria-labelledby="notes-h">
-    <h2 id="notes-h">おことわり</h2>
-    <div class="info">
-      <ul>
-        <li>一部のアプリは、既存の遊びやゲームを参考にして個人でつくったものです。各ゲームの公式アプリではありません。</li>
-        <li>アプリの内容は予告なく変更・終了することがあります。</li>
-      </ul>
-    </div>
-  </section>
+    <section id="apps" aria-labelledby="apps-h">
+      <div class="sh"><h2 id="apps-h">アプリ</h2><span class="en">Apps</span></div>
+      <noscript><p>アプリ一覧の表示には JavaScript が必要です。</p></noscript>
+      <div class="group"><h3>こどもと</h3><div class="grid" data-group="kids"></div></div>
+      <div class="group"><h3>おとなに</h3><div class="grid" data-group="adult"></div></div>
+    </section>
 
-  <footer>
-    <p>© <span id="zal-year">2026</span> ZeroAddLab</p>
-  </footer>
+    <section id="guide" aria-labelledby="guide-h">
+      <div class="sh"><h2 id="guide-h">つかうまえに</h2><span class="en">Guide</span></div>
+      <div class="cols">
+        <div>
+          <h3>データの保存について</h3>
+          <ul>
+            <li>入力した内容や記録は、お使いの端末のブラウザの中だけに保存されます。運営者のサーバーには送信されません。</li>
+            <li>ブラウザのデータを消去したり、別の端末・ブラウザで開いたりすると、データは引き継がれません。</li>
+            <li>バックアップ機能があるアプリでは、ときどき書き出して保存しておくと安心です。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>ホーム画面に追加する</h3>
+          <details>
+            <summary>iPhone / iPad（Safari）</summary>
+            <ol>
+              <li>Safari でアプリを開きます。</li>
+              <li>共有ボタン（□に↑のマーク）をタップします。</li>
+              <li>「ホーム画面に追加」を選び、「追加」をタップします。</li>
+            </ol>
+          </details>
+          <details>
+            <summary>Android（Chrome）</summary>
+            <ol>
+              <li>Chrome でアプリを開きます。</li>
+              <li>右上の「︙」メニューをタップします。</li>
+              <li>「ホーム画面に追加」または「アプリをインストール」を選びます。</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p class="note">一部のアプリは、既存の遊びやゲームを参考に個人で制作したもので、各ゲームの公式アプリではありません。アプリの内容は予告なく変更・終了することがあります。</p>
+      <p>© <span id="zal-year">2026</span> ZeroAddLab</p>
+    </footer>
+  </div>
 </div>
 
 <script>
@@ -161,40 +206,38 @@
   "use strict";
   /*
    * ■ アプリ情報（追加・修正はここだけ）
-   *  group  : "kids" | "adult"
-   *  status : "live"（公開中） | "beta"（ためしてみて）
-   *  url    : アプリのURL（★要確認のものは仮）
+   *  group  : "kids"（こどもと） | "adult"（おとなに）
+   *  status : "live"（公開中） | "beta"（試作中バッジを表示）
    *  icon   : アイコン画像のURL（各アプリ直下の icon-512.png を参照。空や読み込み失敗時は emoji を表示）
    */
   var APPS = [
     { group:"kids", name:"けいさんクエスト", emoji:"➕", status:"live",
       desc:"レベルをすすめながら計算を練習。ヒントあり・なしを選べます。",
-      tags:["まなび","オフライン対応"], url:"https://zeroaddlab.github.io/keisan-quest/", icon:"https://zeroaddlab.github.io/keisan-quest/icon-512.png" },
+      tags:["まなび","オフライン対応"], url:"https://zeroaddlab.github.io/keisan-quest/", icon:"https://zeroaddlab.github.io/keisan-quest/icons/icon-512.png" },
     { group:"kids", name:"えいごランド", emoji:"🔤", status:"live",
       desc:"英単語を聞いて、えらんで、おぼえる。シールも集められます。",
-      tags:["まなび","オフライン対応"], url:"https://zeroaddlab.github.io/eigo-land/", icon:"https://zeroaddlab.github.io/eigo-land/icon-512.png" },
+      tags:["まなび","オフライン対応"], url:"https://zeroaddlab.github.io/eigo-land/", icon:"https://zeroaddlab.github.io/eigo-land/icons/icon-512.png" },
     { group:"kids", name:"ミニしょうぎ", emoji:"🐳", status:"live",
       desc:"小さな盤で遊べる、2人用のしょうぎ。",
-      tags:["ゲーム","2人"], url:"https://zeroaddlab.github.io/mini-shogi/", icon:"https://zeroaddlab.github.io/mini-shogi/icon-512.png" },
+      tags:["ゲーム","2人"], url:"https://zeroaddlab.github.io/mini-shogi/", icon:"https://zeroaddlab.github.io/mini-shogi/icons/icon-512.png" },
     { group:"kids", name:"ひよこならべ", emoji:"🐤", status:"live",
       desc:"大きなひよこで小さなひよこをかくして、3つならべたら勝ち。",
-      tags:["ゲーム","2人"], url:"https://zeroaddlab.github.io/hiyoko-narabe/", icon:"https://zeroaddlab.github.io/hiyoko-narabe/icon-512.png" },
+      tags:["ゲーム","2人"], url:"https://zeroaddlab.github.io/hiyoko-narabe/", icon:"https://zeroaddlab.github.io/hiyoko-narabe/icons/icon-512.png" },
     { group:"kids", name:"ダレダッケ", emoji:"🃏", status:"beta",
       desc:"カードのキャラに名前をつけて、だれが先に思い出せるか競うゲーム。",
-      tags:["ゲーム","2〜6人"], url:"https://zeroaddlab.github.io/dare-dakke/", icon:"https://zeroaddlab.github.io/dare-dakke/icon-512.png" },
+      tags:["ゲーム","2〜6人"], url:"https://zeroaddlab.github.io/dare-dakke/", icon:"https://zeroaddlab.github.io/dare-dakke/icons/icon-512.png" },
     { group:"kids", name:"おえかきパレット", emoji:"🎨", status:"live",
-      desc:"指やペンで、自由にお絵かきを楽しめます。",                       /* ★説明文要確認 */
-      tags:["おえかき"], url:"https://zeroaddlab.github.io/oekaki-palette/", icon:"https://zeroaddlab.github.io/oekaki-palette/icon-512.png" },
+      desc:"指やペンで、自由にお絵かきを楽しめます。",
+      tags:["おえかき"], url:"https://zeroaddlab.github.io/oekaki-palette/", icon:"https://zeroaddlab.github.io/oekaki-palette/icons/icon-512.png" },
     { group:"kids", name:"もやトレ（もやもやトレジャー）", emoji:"💎", status:"live",
-      desc:"もやもやの中にかくれた宝物をさがして遊べます。",               /* ★説明文要確認 */
-      tags:["ゲーム"], url:"https://zeroaddlab.github.io/moya-tre/", icon:"https://zeroaddlab.github.io/moya-tre/icon-512.png" },
+      desc:"もやもやの中にかくれた宝物をさがして遊べます。",
+      tags:["ゲーム"], url:"https://zeroaddlab.github.io/moya-tre/", icon:"https://zeroaddlab.github.io/moya-tre/icons/icon-512.png" },
     { group:"adult", name:"Life Window", emoji:"🪟", status:"live",
       desc:"これからの年ごとに、家族や身近な人の年齢・ライフステージを見わたせます。",
-      tags:["せいかつ","オフライン対応"], url:"https://zeroaddlab-lw.github.io/", icon:"https://zeroaddlab-lw.github.io/icon-512.png" }
+      tags:["くらし","オフライン対応"], url:"https://zeroaddlab-lw.github.io/", icon:"https://zeroaddlab-lw.github.io/icons/icon-512.png" }
   ];
 
   var root = document.getElementById("zal-portal");
-  var STATUS = { live:"公開中", beta:"ためしてみて" };
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -204,8 +247,8 @@
   }
 
   function card(a) {
-    var c = el("article", "card " + (a.group === "adult" ? "adult" : "kids"));
-    var head = el("div", "head");
+    var c = el("a", "app");
+    c.href = a.url;
     var ic = el("div", "icon");
     ic.setAttribute("aria-hidden", "true");
     if (a.icon) {
@@ -217,29 +260,23 @@
     } else {
       ic.textContent = a.emoji || "📱";
     }
-    var t = el("div");
-    t.appendChild(el("h3", "name", a.name));
-    var st = STATUS[a.status] ? a.status : "live";
-    t.appendChild(el("span", "status " + st, STATUS[st]));
-    head.appendChild(ic); head.appendChild(t);
-    c.appendChild(head);
-    c.appendChild(el("p", "desc", a.desc || ""));
-    if (a.tags && a.tags.length) {
-      var ul = el("ul", "meta");
-      a.tags.forEach(function (x) { ul.appendChild(el("li", null, x)); });
-      c.appendChild(ul);
-    }
-    var link = el("a", "open", "ひらく");
-    link.href = a.url;
-    link.setAttribute("aria-label", a.name + " をひらく");
-    c.appendChild(link);
+    var b = el("div", "body");
+    var n = el("p", "name", a.name);
+    if (a.status === "beta") n.appendChild(el("span", "badge", "試作中"));
+    b.appendChild(n);
+    b.appendChild(el("p", "desc", a.desc || ""));
+    if (a.tags && a.tags.length) b.appendChild(el("div", "tags", a.tags.join(" ・ ")));
+    var go = el("span", "go", "→");
+    go.setAttribute("aria-hidden", "true");
+    c.appendChild(ic); c.appendChild(b); c.appendChild(go);
+    c.setAttribute("aria-label", a.name + "をひらく" + (a.status === "beta" ? "（試作中）" : ""));
     return c;
   }
 
   ["kids", "adult"].forEach(function (g) {
     var box = root.querySelector('[data-group="' + g + '"]');
     var list = APPS.filter(function (a) { return a.group === g; });
-    if (!list.length) { box.appendChild(el("p", "empty", "準備中です。")); return; }
+    if (!list.length) { box.appendChild(el("p", "desc", "準備中です。")); return; }
     list.forEach(function (a) { box.appendChild(card(a)); });
   });
 

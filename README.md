@@ -1,24 +1,32 @@
 # zeroaddlab.github.io
 
-ZeroAddLab のアプリ一覧ページ（GitHub Pages / Organization サイト）。
+ZeroAddLab のアプリ一覧ページ（GitHub Pages / Organization サイト）。保護者向け。
 
 - 公開URL: https://zeroaddlab.github.io/
 - 構成: `index.html` 1枚（CSS・JavaScript はファイル内に記述）＋ 画像3点
-  - `logo.png`（ヘッダーロゴ 512×512）
+  - `logo.png`（ロゴ 512×512）
   - `apple-touch-icon.png`（180×180）
   - `favicon.png`（64×64）
+
+## ページ構成
+1. ヘッダー（ロゴ・ページ内リンク）
+2. ヒーロー（キャッチコピー）
+3. わたしたちのこと（理念・4つの約束）
+4. アプリ（こどもと／おとなに）
+5. つかうまえに（データの保存・ホーム画面への追加）
+6. フッター（おことわり・©）
 
 ## アプリの追加・修正
 `index.html` 内の `APPS` 配列に1件追加・修正するだけで一覧に反映されます。
 
 | 項目 | 内容 |
 |---|---|
-| group | `kids`（こども向け） / `adult`（おとな向け） |
-| status | `live`（公開中） / `beta`（ためしてみて） |
+| group | `kids`（こどもと） / `adult`（おとなに） |
+| status | `live`（公開中） / `beta`（「試作中」バッジを表示） |
 | name / desc | 表示名 / 一言説明 |
 | tags | 分類・人数・オフライン対応など |
 | url | アプリのURL |
-| icon | アイコン画像URL（各アプリ直下の `icon-512.png` を参照。空欄・読み込み失敗時は emoji を表示） |
+| icon | アイコン画像URL（各アプリの `icons/icon-512.png` を参照。空欄・読み込み失敗時は emoji を表示） |
 | emoji | アイコンがない・読み込めないときの代替表示 |
 
 ## 方針（変更しないこと）
@@ -26,13 +34,5 @@ ZeroAddLab のアプリ一覧ページ（GitHub Pages / Organization サイト�
 
 - Service Worker を登録しない（スコープ `/` が全アプリに及ぶため）
 - localStorage / IndexedDB / Cookie を使わない
-- 外部スクリプト・広告タグ・埋め込みウィジェットを読み込まない（将来の支援リンクも `<a>` リンクのみ）
+- 外部スクリプト・外部フォント・広告タグ・埋め込みウィジェットを読み込まない（将来の支援リンクも `<a>` リンクのみ）
 - 検索エンジン非掲載（`<meta name="robots" content="noindex, nofollow">`）
-
-## 公開手順
-1. Organization `zeroaddlab` に `zeroaddlab.github.io` という名前の Public リポジトリを作成
-2. `index.html`・`README.md`・`logo.png`・`apple-touch-icon.png`・`favicon.png` をアップロード
-3. Settings → Pages → Source を「Deploy from a branch」、`main` / `(root)` に設定
-4. 数分後に https://zeroaddlab.github.io/ で表示を確認
-
-※ このリポジトリにカスタムドメインを設定すると、配下のアプリのURL（オリジン）も変わり、各アプリのブラウザ内データが引き継がれなくなります。設定前に要検討。
