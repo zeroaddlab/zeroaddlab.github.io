@@ -47,6 +47,7 @@
   .bar nav{display:flex;gap:18px;font-size:13px}
   .bar nav a{text-decoration:none;color:var(--sub)}
   .bar nav a:hover{color:var(--ink)}
+  .bar nav a{padding:8px 2px;min-height:40px;display:inline-flex;align-items:center}
   @media (max-width:520px){.bar nav{display:none}}
 
   /* hero */
@@ -60,7 +61,7 @@
   section{padding:56px 0;border-top:1px solid var(--line)}
   .sh{display:flex;align-items:baseline;gap:14px;margin:0 0 28px;flex-wrap:wrap}
   .sh h2{font-family:var(--serif);font-weight:500;font-size:22px;margin:0;letter-spacing:.14em}
-  .sh .en{font-size:11px;letter-spacing:.28em;color:var(--faint);text-transform:uppercase}
+  .sh .en{font-size:12px;letter-spacing:.22em;color:var(--sub);text-transform:uppercase}
 
   /* concept */
   .concept{display:grid;gap:36px}
@@ -92,11 +93,13 @@
   .name{font-size:16px;font-weight:600;margin:0;line-height:1.5;letter-spacing:.06em;overflow-wrap:anywhere}
   .badge{display:inline-block;vertical-align:2px;margin-left:6px;font-size:10px;font-weight:500;letter-spacing:.12em;
     border:1px solid var(--sand);color:var(--sub);border-radius:999px;padding:0 8px;line-height:1.8}
-  .desc{margin:2px 0 6px;font-size:13px;line-height:1.75;color:var(--sub);letter-spacing:.02em;overflow-wrap:anywhere}
-  .tags{font-size:11px;color:var(--faint);letter-spacing:.08em}
+  .desc{margin:2px 0 6px;font-size:13.5px;line-height:1.75;color:var(--sub);letter-spacing:.02em;overflow-wrap:anywhere}
+  .tags{font-size:12px;color:var(--sub);letter-spacing:.05em}
   .go{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:flex;
     align-items:center;justify-content:center;color:var(--sage);font-size:15px}
   .app:hover .go{background:var(--sage);color:var(--paper);border-color:var(--sage)}
+  .app:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+  @media(max-width:380px){.app{gap:12px;padding:12px}.icon{width:58px;height:58px;flex-basis:58px}.go{width:30px;height:30px}.name{font-size:15px}}
 
   /* guide */
   .cols{display:grid;gap:28px}
@@ -113,7 +116,7 @@
   details[open] summary::after{content:"−"}
   details ol{margin:8px 0 4px;padding-left:1.4em;color:var(--sub);font-size:14px}
 
-  footer{border-top:1px solid var(--line);padding:36px 0 44px;text-align:center;color:var(--faint);font-size:12px}
+  footer{border-top:1px solid var(--line);padding:36px 0 44px;text-align:center;color:var(--faint);font-size:13px}
   footer .note{max-width:36em;margin:0 auto 16px;line-height:1.8}
   noscript p{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}
 </style>
@@ -232,6 +235,9 @@
     { group:"kids", name:"もやトレ（もやもやトレジャー）", emoji:"💎", status:"live",
       desc:"もやもやの中にかくれた宝物をさがして遊べます。",
       tags:["ゲーム"], url:"https://zeroaddlab.github.io/moya-tre/", icon:"https://zeroaddlab.github.io/moya-tre/icons/icon-512.png" },
+    { group:"kids", name:"えあわせパズル", emoji:"🧩", status:"live",
+      desc:"好きな絵や写真で遊べる、子ども向けの絵あわせパズル。",
+      tags:["パズル","画像を選べる"], url:"https://zeroaddlab.github.io/eawase-puzzle/", icon:"https://zeroaddlab.github.io/eawase-puzzle/icons/icon-512.png" },
     { group:"adult", name:"Life Window", emoji:"🪟", status:"live",
       desc:"これからの年ごとに、家族や身近な人の年齢・ライフステージを見わたせます。",
       tags:["くらし","オフライン対応"], url:"https://zeroaddlab-lw.github.io/", icon:"https://zeroaddlab-lw.github.io/icons/icon-512.png" }

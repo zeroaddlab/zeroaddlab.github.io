@@ -36,3 +36,8 @@ ZeroAddLab のアプリ一覧ページ（GitHub Pages / Organization サイト�
 - localStorage / IndexedDB / Cookie を使わない
 - 外部スクリプト・外部フォント・広告タグ・埋め込みウィジェットを読み込まない（将来の支援リンクも `<a>` リンクのみ）
 - 検索エンジン非掲載（`<meta name="robots" content="noindex, nofollow">`）
+
+
+## 更新履歴
+- えあわせパズルを追加（`/eawase-puzzle/`）。アイコンは `icons/icon-512.png` を参照します。
+- 小画面のカード余白・文字の視認性・キーボードフォーカス表示を改善しました。
